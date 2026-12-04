@@ -34,3 +34,10 @@ def ambil_matkul(sks: int | None = None, batas: int = 10):
     if sks is not None:
         hasil = [m for m in hasil if m["sks"] == sks]
     return hasil[:batas]
+
+@app.get("/matkul/{kode}")
+def detail_matkul(kode: str):
+    for m in DATA:
+        if m["kode"] == kode:
+            return m
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
