@@ -56,3 +56,12 @@ def detail_matkul(kode: str):
 @app.get("/halo/{nama}")
 def sapa_nama(nama: str):
     return {"pesan": f"Halo, {nama}!"}
+
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah_matkul(item: MatkulIn):
+    for m in DATA:
+        if m["kode"] == item.kode:
+            raise HTTPException(status_code=409, detail="Kode mata kuliah sudah ada")
+    baru = item.model_dump()
+    DATA.append(baru)
+    return baru
