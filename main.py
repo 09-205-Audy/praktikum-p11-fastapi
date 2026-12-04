@@ -18,6 +18,17 @@ DATA: list[dict] = [
     {"kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
 ]
 
+class MatkulIn(BaseModel):
+    kode: str = Field(..., min_length=3, max_length=15)
+    nama: str = Field(..., min_length=3, max_length=100)
+    sks: int = Field(..., ge=1, le=6)
+
+
+class MatkulOut(BaseModel):
+    kode: str
+    nama: str
+    sks: int
+
 @app.get("/")
 def beranda():
     return {"pesan": "API KRS berjalan"}
