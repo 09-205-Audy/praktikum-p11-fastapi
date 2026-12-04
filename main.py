@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -65,3 +65,20 @@ def tambah_matkul(item: MatkulIn):
     baru = item.model_dump()
     DATA.append(baru)
     return baru
+
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, item: MatkulIn):
+    for i, m in enumerate(DATA):
+        if m["kode"] == kode:
+            DATA[i] = item.model_dump()
+            return DATA[i]
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus_matkul(kode: str):
+    for i, m in enumerate(DATA):
+        if m["kode"] == kode:
+            DATA.pop(i)
+            return Response(status_code=204)
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
