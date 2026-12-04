@@ -41,3 +41,7 @@ def detail_matkul(kode: str):
         if m["kode"] == kode:
             return m
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+@app.get("/halo/{nama}")
+def sapa_nama(nama: str):
+    return {"pesan": f"Halo, {nama}!"}
